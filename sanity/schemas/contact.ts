@@ -28,21 +28,21 @@ export const contactSchema = defineType({
             title: 'Operational Hours',
             type: 'array',
             of: [
-                defineField({
-                    type: 'object',
+                {
+                    type: 'object' as const,
                     fields: [
-                        defineField({
+                        {
                             name: 'day',
                             title: 'Day',
                             type: 'string',
-                        }),
-                        defineField({
+                        },
+                        {
                             name: 'hours',
                             title: 'Working Hours',
                             type: 'string',
-                        }),
+                        },
                     ],
-                }),
+                },
             ],
         }),
         defineField({

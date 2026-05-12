@@ -30,21 +30,21 @@ export const capabilitySchema = defineType({
             title: 'Specifications',
             type: 'array',
             of: [
-                defineField({
-                    type: 'object',
+                {
+                    type: 'object' as const,
                     fields: [
-                        defineField({
+                        {
                             name: 'label',
                             title: 'Spec Label',
                             type: 'string',
-                        }),
-                        defineField({
+                        },
+                        {
                             name: 'value',
                             title: 'Spec Value',
                             type: 'string',
-                        }),
+                        },
                     ],
-                }),
+                },
             ],
         }),
         defineField({
@@ -52,21 +52,21 @@ export const capabilitySchema = defineType({
             title: 'Features',
             type: 'array',
             of: [
-                defineField({
-                    type: 'object',
+                {
+                    type: 'object' as const,
                     fields: [
-                        defineField({
+                        {
                             name: 'name',
                             title: 'Feature Name',
                             type: 'string',
-                        }),
-                        defineField({
+                        },
+                        {
                             name: 'description',
                             title: 'Feature Description',
                             type: 'text',
-                        }),
+                        },
                     ],
-                }),
+                },
             ],
         }),
         defineField({

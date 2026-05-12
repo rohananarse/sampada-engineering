@@ -37,21 +37,21 @@ export const productSchema = defineType({
             title: 'Specifications',
             type: 'array',
             of: [
-                defineField({
-                    type: 'object',
+                {
+                    type: 'object' as const,
                     fields: [
-                        defineField({
+                        {
                             name: 'label',
                             title: 'Specification Label',
                             type: 'string',
-                        }),
-                        defineField({
+                        },
+                        {
                             name: 'value',
                             title: 'Specification Value',
                             type: 'string',
-                        }),
+                        },
                     ],
-                }),
+                },
             ],
         }),
         defineField({
