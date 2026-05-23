@@ -13,9 +13,9 @@ export default function Home() {
     return (
         <>
             <HeroSection />
-            <LegacyCounter />
             <PortfolioGrid />
-            <ProcessTimeline />
+            <LegacyCounter />
+            {/* <ProcessTimeline /> */}
             <HomeContact />
         </>
     );

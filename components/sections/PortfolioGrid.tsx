@@ -70,7 +70,7 @@ export default function PortfolioGrid() {
                     </div>
 
                     {/* Card 3 - 4 cols */}
-                    <div
+                    {/* <div
                         className="md:col-span-4 relative overflow-hidden h-[350px] rounded-lg flex flex-col justify-end"
                         style={{
                             background: 'rgba(36, 36, 36, 0.7)',
@@ -85,10 +85,10 @@ export default function PortfolioGrid() {
                             <p className="font-body-md text-body-md text-on-surface-variant mb-6">MIL-SPEC compliant component manufacturing for high-stress environments.</p>
                             <span className="material-symbols-outlined text-primary-container text-4xl">verified</span>
                         </div>
-                    </div>
+                    </div> */}
 
                     {/* Card 4 - 8 cols */}
-                    <div
+                    {/* <div
                         className="md:col-span-8 group relative overflow-hidden h-[350px] rounded-lg"
                         style={{
                             background: 'rgba(36, 36, 36, 0.7)',
@@ -109,7 +109,7 @@ export default function PortfolioGrid() {
                                 LEARN PROCESS
                             </Link>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </section>
