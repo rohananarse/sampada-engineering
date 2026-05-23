@@ -11,7 +11,7 @@ export default function ContactPage() {
             backgroundSize: '32px 32px',
         }}>
             {/* NavigationDrawer (Desktop) */}
-            <aside className="hidden md:flex flex-col p-2 h-full w-80 fixed left-0 bg-surface-container border-r border-outline-variant shadow-2xl z-40">
+            {/* <aside className="hidden md:flex flex-col p-2 h-full w-80 fixed left-0 bg-surface-container border-r border-outline-variant shadow-2xl z-40">
                 <div className="mb-6">
                     <p className="font-headline-md text-primary p-2">ENGINEERING WORKS</p>
                 </div>
@@ -52,11 +52,11 @@ export default function ContactPage() {
                         Contact Engineering
                     </a>
                 </nav>
-            </aside>
+            </aside> */}
 
             {/* Main Content */}
-            <main className="flex-1 md:ml-80">
-                <div className="max-w-7xl mx-auto px-5 md:px-16 py-6">
+            <main className="flex-1">
+                <div className="max-w-7xl mx-auto">
                     <section className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-8">
                         {/* Left Column */}
                         <div className="md:col-span-5 space-y-6">
@@ -123,7 +123,7 @@ export default function ContactPage() {
                             </div>
 
                             {/* Hours */}
-                            <div
+                            {/* <div
                                 className="p-6 rounded-lg overflow-hidden relative border-l-4 border-primary"
                                 style={{
                                     background: 'rgba(36, 36, 36, 0.7)',
@@ -141,7 +141,7 @@ export default function ContactPage() {
                                     <span className="text-on-surface-variant">Saturday</span>
                                     <span className="text-on-surface">09:00 - 16:00 IST</span>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Right Column - Form */}
@@ -228,7 +228,7 @@ export default function ContactPage() {
                                         />
                                     </div>
 
-                                    <div className="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface/40">
+                                    {/* <div className="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface/40">
                                         <span className="material-symbols-outlined text-primary">upload_file</span>
                                         <div>
                                             <p className="font-body-md text-on-surface">Upload Blueprints / CAD Files</p>
@@ -240,7 +240,7 @@ export default function ContactPage() {
                                         >
                                             CHOOSE FILE
                                         </button>
-                                    </div>
+                                    </div> */}
 
                                     <button
                                         className="w-full bg-primary-container text-on-primary-container font-headline-md py-4 rounded-lg hover:brightness-110 active:scale-[0.99] transition-all shadow-xl shadow-primary/20"
