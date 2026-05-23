@@ -11,7 +11,7 @@ export default function ContactPage() {
             backgroundSize: '32px 32px',
         }}>
             {/* NavigationDrawer (Desktop) */}
-            <aside className="hidden md:flex flex-col p-2 h-full w-80 fixed left-0 bg-surface-container border-r border-outline-variant shadow-2xl z-40">
+            {/* <aside className="hidden md:flex flex-col p-2 h-full w-80 fixed left-0 bg-surface-container border-r border-outline-variant shadow-2xl z-40">
                 <div className="mb-6">
                     <p className="font-headline-md text-primary p-2">ENGINEERING WORKS</p>
                 </div>
@@ -52,11 +52,11 @@ export default function ContactPage() {
                         Contact Engineering
                     </a>
                 </nav>
-            </aside>
+            </aside> */}
 
             {/* Main Content */}
-            <main className="flex-1 md:ml-80">
-                <div className="max-w-7xl mx-auto px-5 md:px-16 py-6">
+            <main className="flex-1">
+                <div className="max-w-7xl mx-auto">
                     <section className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-8">
                         {/* Left Column */}
                         <div className="md:col-span-5 space-y-6">
@@ -113,7 +113,7 @@ export default function ContactPage() {
                                         </div>
                                         <div>
                                             <p className="font-label-caps text-label-caps text-on-surface-variant">ENGINEERING INQUIRIES</p>
-                                            <p className="font-headline-md text-on-surface text-lg">specs@sampadaeng.com</p>
+                                            <p className="font-headline-md text-on-surface text-lg">sampada_engg@rediffmail.com</p>
                                         </div>
                                     </div>
                                     <span className="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">
@@ -123,7 +123,7 @@ export default function ContactPage() {
                             </div>
 
                             {/* Hours */}
-                            <div
+                            {/* <div
                                 className="p-6 rounded-lg overflow-hidden relative border-l-4 border-primary"
                                 style={{
                                     background: 'rgba(36, 36, 36, 0.7)',
@@ -141,7 +141,7 @@ export default function ContactPage() {
                                     <span className="text-on-surface-variant">Saturday</span>
                                     <span className="text-on-surface">09:00 - 16:00 IST</span>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
 
                         {/* Right Column - Form */}
@@ -161,19 +161,31 @@ export default function ContactPage() {
                                     </p>
                                 </div>
 
-                                <form className="space-y-6">
+                                <form
+                                    className="space-y-6"
+                                    method="POST"
+                                    action="https://formsubmit.co/beingexplorer18@gmail.com"
+                                >
+                                    <input type="hidden" name="_subject" value="New Engineering Quote Request" />
+                                    <input type="hidden" name="_template" value="table" />
+                                    <input type="hidden" name="_next" value="https://localhost:3001/contact?success=true" />
+                                    <input type="hidden" name="_captcha" value="false" />
+
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
                                             <input
+                                                name="name"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="John Doe"
                                                 type="text"
+                                                required
                                             />
                                         </div>
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">COMPANY / ORGANIZATION</label>
                                             <input
+                                                name="company"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="Aerospace Systems Ltd."
                                                 type="text"
@@ -184,7 +196,10 @@ export default function ContactPage() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">MATERIAL SPECIFICATION</label>
-                                            <select className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded">
+                                            <select
+                                                name="material"
+                                                className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
+                                            >
                                                 <option>Titanium Grade 5</option>
                                                 <option>Stainless Steel 316L</option>
                                                 <option>Aluminum 7075</option>
@@ -195,6 +210,7 @@ export default function ContactPage() {
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">QUANTITY (UNITS)</label>
                                             <input
+                                                name="quantity"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="100"
                                                 type="number"
@@ -205,13 +221,14 @@ export default function ContactPage() {
                                     <div className="space-y-2">
                                         <label className="font-label-caps text-label-caps text-on-surface-variant">TECHNICAL REQUIREMENTS &amp; PROJECT SCOPE</label>
                                         <textarea
+                                            name="requirements"
                                             className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                             placeholder="Describe tolerances, surface finishes, and specific manufacturing requirements..."
                                             rows={4}
                                         />
                                     </div>
 
-                                    <div className="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface/40">
+                                    {/* <div className="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface/40">
                                         <span className="material-symbols-outlined text-primary">upload_file</span>
                                         <div>
                                             <p className="font-body-md text-on-surface">Upload Blueprints / CAD Files</p>
@@ -223,7 +240,7 @@ export default function ContactPage() {
                                         >
                                             CHOOSE FILE
                                         </button>
-                                    </div>
+                                    </div> */}
 
                                     <button
                                         className="w-full bg-primary-container text-on-primary-container font-headline-md py-4 rounded-lg hover:brightness-110 active:scale-[0.99] transition-all shadow-xl shadow-primary/20"
