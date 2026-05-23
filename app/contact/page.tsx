@@ -113,7 +113,7 @@ export default function ContactPage() {
                                         </div>
                                         <div>
                                             <p className="font-label-caps text-label-caps text-on-surface-variant">ENGINEERING INQUIRIES</p>
-                                            <p className="font-headline-md text-on-surface text-lg">specs@sampadaeng.com</p>
+                                            <p className="font-headline-md text-on-surface text-lg">sampada_engg@rediffmail.com</p>
                                         </div>
                                     </div>
                                     <span className="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">
@@ -161,19 +161,31 @@ export default function ContactPage() {
                                     </p>
                                 </div>
 
-                                <form className="space-y-6">
+                                <form
+                                    className="space-y-6"
+                                    method="POST"
+                                    action="https://formsubmit.co/beingexplorer18@gmail.com"
+                                >
+                                    <input type="hidden" name="_subject" value="New Engineering Quote Request" />
+                                    <input type="hidden" name="_template" value="table" />
+                                    <input type="hidden" name="_next" value="https://localhost:3001/contact?success=true" />
+                                    <input type="hidden" name="_captcha" value="false" />
+
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
                                             <input
+                                                name="name"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="John Doe"
                                                 type="text"
+                                                required
                                             />
                                         </div>
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">COMPANY / ORGANIZATION</label>
                                             <input
+                                                name="company"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="Aerospace Systems Ltd."
                                                 type="text"
@@ -184,7 +196,10 @@ export default function ContactPage() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">MATERIAL SPECIFICATION</label>
-                                            <select className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded">
+                                            <select
+                                                name="material"
+                                                className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
+                                            >
                                                 <option>Titanium Grade 5</option>
                                                 <option>Stainless Steel 316L</option>
                                                 <option>Aluminum 7075</option>
@@ -195,6 +210,7 @@ export default function ContactPage() {
                                         <div className="space-y-2">
                                             <label className="font-label-caps text-label-caps text-on-surface-variant">QUANTITY (UNITS)</label>
                                             <input
+                                                name="quantity"
                                                 className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                                 placeholder="100"
                                                 type="number"
@@ -205,6 +221,7 @@ export default function ContactPage() {
                                     <div className="space-y-2">
                                         <label className="font-label-caps text-label-caps text-on-surface-variant">TECHNICAL REQUIREMENTS &amp; PROJECT SCOPE</label>
                                         <textarea
+                                            name="requirements"
                                             className="w-full bg-surface-container-highest border border-outline-variant p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface rounded"
                                             placeholder="Describe tolerances, surface finishes, and specific manufacturing requirements..."
                                             rows={4}
