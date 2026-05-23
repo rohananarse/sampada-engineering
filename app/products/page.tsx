@@ -80,41 +80,6 @@ export default function ProductsPage() {
                             <span className="font-label-caps text-label-caps text-primary uppercase">Precision Defined</span>
                             <h2 className="font-headline-lg text-headline-lg">Technical Product Catalog</h2>
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                            <button className="px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-lg">
-                                ALL UNITS
-                            </button>
-                            <button
-                                className="px-6 py-2 font-label-caps text-label-caps text-on-surface-variant rounded-lg hover:text-primary transition-colors"
-                                style={{
-                                    background: 'rgba(36, 36, 36, 0.7)',
-                                    backdropFilter: 'blur(12px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                }}
-                            >
-                                SHEET METAL
-                            </button>
-                            <button
-                                className="px-6 py-2 font-label-caps text-label-caps text-on-surface-variant rounded-lg hover:text-primary transition-colors"
-                                style={{
-                                    background: 'rgba(36, 36, 36, 0.7)',
-                                    backdropFilter: 'blur(12px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                }}
-                            >
-                                ELECTRICAL
-                            </button>
-                            <button
-                                className="px-6 py-2 font-label-caps text-label-caps text-on-surface-variant rounded-lg hover:text-primary transition-colors"
-                                style={{
-                                    background: 'rgba(36, 36, 36, 0.7)',
-                                    backdropFilter: 'blur(12px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                }}
-                            >
-                                AUTOMOTIVE
-                            </button>
-                        </div>
                     </div>
                 </section>
 
@@ -160,29 +125,6 @@ export default function ProductsPage() {
                             </div>
                         </article>
                     ))}
-
-                    {/* Custom Fabrication Card */}
-                    <div
-                        className="p-6 flex flex-col items-center justify-center text-center space-y-4 border-dashed border-outline-variant rounded-lg hover:border-primary transition-all group"
-                        style={{
-                            background: 'rgba(36, 36, 36, 0.7)',
-                            backdropFilter: 'blur(12px)',
-                            border: '1px dashed rgba(255, 255, 255, 0.1)',
-                        }}
-                    >
-                        <span className="material-symbols-outlined text-primary text-5xl group-hover:scale-110 transition-transform">add_circle</span>
-                        <div>
-                            <h3 className="font-headline-md text-xl">Custom Fabrication</h3>
-                            <p className="text-on-surface-variant text-sm mt-2">
-                                Need a bespoke engineering solution?
-                                <br />
-                                Consult our technical desk.
-                            </p>
-                        </div>
-                        <button className="px-6 py-2 bg-white/5 hover:bg-white/10 text-on-surface font-label-caps text-label-caps rounded transition-colors">
-                            SUBMIT BLUEPRINTS
-                        </button>
-                    </div>
                 </div>
             </div>
         </main>

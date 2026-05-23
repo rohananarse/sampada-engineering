@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function HeroSection() {
     return (
         <section className="min-h-[870px] flex flex-col md:flex-row overflow-hidden pt-16">
@@ -23,12 +25,9 @@ export default function HeroSection() {
                         Delivering high-stakes mechanical solutions for aerospace, automotive, and heavy industry sectors with nanometer accuracy.
                     </p>
                     <div className="flex flex-wrap gap-2">
-                        <button className="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary-container/20">
-                            VIEW PORTFOLIO
-                        </button>
-                        <button className="border border-outline-variant bg-white/5 backdrop-blur-sm px-8 py-4 font-label-caps text-label-caps text-on-surface hover:bg-white/10 transition-all">
-                            TECHNICAL SPECS
-                        </button>
+                        <Link href="/products" className="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary-container/20">
+                            VIEW PRODUCTS
+                        </Link>
                     </div>
                 </div>
             </div>

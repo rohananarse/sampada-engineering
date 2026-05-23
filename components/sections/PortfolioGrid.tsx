@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function PortfolioGrid() {
     return (
         <section className="py-24 px-5 md:px-16" style={{
@@ -36,9 +38,9 @@ export default function PortfolioGrid() {
                         <div className="absolute bottom-0 left-0 p-8">
                             <span className="font-label-caps text-label-caps text-primary-container mb-2 block">MANUFACTURING</span>
                             <h4 className="font-headline-md text-headline-md mb-4">Precision Sheet Metal</h4>
-                            <button className="flex items-center gap-2 text-label-caps font-label-caps text-primary hover:gap-4 transition-all">
+                            <Link href="/products/1" className="flex items-center gap-2 text-label-caps font-label-caps text-primary hover:gap-4 transition-all">
                                 EXPLORE DETAILS <span className="material-symbols-outlined">arrow_forward</span>
-                            </button>
+                            </Link>
                         </div>
                     </div>
 
@@ -61,9 +63,9 @@ export default function PortfolioGrid() {
                         <div className="absolute bottom-0 left-0 p-8">
                             <span className="font-label-caps text-label-caps text-primary-container mb-2 block">ENGINEERING</span>
                             <h4 className="font-headline-md text-headline-md mb-4">Advanced Tooling</h4>
-                            <button className="flex items-center gap-2 text-label-caps font-label-caps text-primary hover:gap-4 transition-all">
+                            <Link href="/products/2" className="flex items-center gap-2 text-label-caps font-label-caps text-primary hover:gap-4 transition-all">
                                 VIEW SPECS <span className="material-symbols-outlined">arrow_forward</span>
-                            </button>
+                            </Link>
                         </div>
                     </div>
 
@@ -103,9 +105,9 @@ export default function PortfolioGrid() {
                         <div className="absolute inset-0 p-8 flex flex-col justify-center max-w-lg">
                             <h4 className="font-headline-md text-headline-md mb-4">Modular Assembly</h4>
                             <p className="font-body-md text-body-md text-on-surface-variant mb-6">Streamlined integration for complex sub-systems across various industrial platforms.</p>
-                            <button className="w-fit border border-primary-container text-primary-container px-6 py-2 font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-all">
+                            <Link href="/products/4" className="w-fit border border-primary-container text-primary-container px-6 py-2 font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-all">
                                 LEARN PROCESS
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
