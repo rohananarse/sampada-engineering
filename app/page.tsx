@@ -1,7 +1,6 @@
 import HeroSection from '@/components/sections/HeroSection';
 import LegacyCounter from '@/components/sections/LegacyCounter';
 import PortfolioGrid from '@/components/sections/PortfolioGrid';
-import ProcessTimeline from '@/components/sections/ProcessTimeline';
 import HomeContact from '@/components/sections/HomeContact';
 
 export const metadata = {
