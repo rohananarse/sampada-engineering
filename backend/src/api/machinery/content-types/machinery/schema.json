@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "machineries",
+  "info": {
+    "singularName": "machinery",
+    "pluralName": "machineries",
+    "displayName": "Machinery",
+    "description": "Machinery showcases for the capabilities page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "string",
+      "enum": ["first", "second"],
+      "default": "first"
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "specs": {
+      "type": "json"
+    },
+    "features": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

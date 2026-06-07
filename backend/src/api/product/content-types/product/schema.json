@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Manufacturing products and services"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "shortDescription": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Precision Parts", "Custom Solutions", "Industrial Equipment"]
+    },
+    "series": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "specs": {
+      "type": "json"
+    },
+    "specifications": {
+      "type": "text"
+    },
+    "features": {
+      "type": "json"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "lead_time": {
+      "type": "string"
+    },
+    "published": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,59 +1,29 @@
+import { fetchFromStrapi, getStrapiMediaUrl } from '@/lib/strapi';
+import type { ContactInfo } from '@/lib/types/cms';
+
 export const metadata = {
     title: 'SAMPADA ENGINEERING - Request Engineering Quote',
     description: 'Contact our engineering team for precision manufacturing quotes and technical consultations.',
 };
 
-export default function ContactPage() {
+const FALLBACK_MAP_IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZTdwoLRD3houD0oD81lEHogke9_7rOgx_1M_tCSu6w8h76eOSx5drdTcpa3QDatv5b-RkK6HYeP3T--1HHsEosaVjTEqQIAUMN9ZGTg5nFHdrXvg_2VIDp2M8BKuxzSEdx-N-BbEGkEoiavEzEFrgom_mJvJ6RnpqNRxeBAd7-tZOQh3nA-TzonP34AS67oAhkBvXYLXlsF6R_g666bHli12ZFHR5wqkqjiSeOzHzimoNxufd9zbkAsX_0lvMJ61PCeL_3ru4wOg';
+
+export default async function ContactPage() {
+    const revalidateSeconds = Number(process.env.REVALIDATE_TIME || 3600);
+    const fetchOptions = { next: { revalidate: revalidateSeconds } } as RequestInit;
+
+    const contact = await fetchFromStrapi<ContactInfo>('/contact-info?populate=mapImage', fetchOptions)
+        .then((res) => (Array.isArray(res.data) ? res.data[0] : res.data))
+        .catch(() => null);
+
+    const mapImageUrl = contact?.mapImage ? getStrapiMediaUrl(contact.mapImage) : FALLBACK_MAP_IMAGE;
+
     return (
         <div className="flex min-h-screen pt-16" style={{
             backgroundImage:
                 'linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
             backgroundSize: '32px 32px',
         }}>
-            {/* NavigationDrawer (Desktop) */}
-            {/* <aside className="hidden md:flex flex-col p-2 h-full w-80 fixed left-0 bg-surface-container border-r border-outline-variant shadow-2xl z-40">
-                <div className="mb-6">
-                    <p className="font-headline-md text-primary p-2">ENGINEERING WORKS</p>
-                </div>
-                <nav className="flex flex-col gap-2">
-                    <a
-                        className="flex items-center gap-4 p-4 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-transform duration-300"
-                        href="#"
-                    >
-                        <span className="material-symbols-outlined">precision_manufacturing</span>
-                        Precision Machining
-                    </a>
-                    <a
-                        className="flex items-center gap-4 p-4 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-transform duration-300"
-                        href="#"
-                    >
-                        <span className="material-symbols-outlined">rocket_launch</span>
-                        Aerospace Components
-                    </a>
-                    <a
-                        className="flex items-center gap-4 p-4 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-transform duration-300"
-                        href="#"
-                    >
-                        <span className="material-symbols-outlined">build</span>
-                        Tooling Solutions
-                    </a>
-                    <a
-                        className="flex items-center gap-4 p-4 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-transform duration-300"
-                        href="#"
-                    >
-                        <span className="material-symbols-outlined">history_edu</span>
-                        Legacy Portfolio
-                    </a>
-                    <a
-                        className="flex items-center gap-4 p-4 bg-secondary-container text-on-secondary-container rounded-lg font-label-caps text-label-caps transition-transform duration-300"
-                        href="#"
-                    >
-                        <span className="material-symbols-outlined">request_quote</span>
-                        Contact Engineering
-                    </a>
-                </nav>
-            </aside> */}
-
             {/* Main Content */}
             <main className="flex-1">
                 <div className="max-w-7xl mx-auto">
@@ -62,9 +32,12 @@ export default function ContactPage() {
                         <div className="md:col-span-5 space-y-6">
                             <div>
                                 <span className="font-label-caps text-label-caps text-primary mb-2 block">ESTABLISHED 1995</span>
-                                <h1 className="font-display-lg text-headline-lg text-on-surface leading-tight">Partner with Precision</h1>
+                                <h1 className="font-display-lg text-headline-lg text-on-surface leading-tight">
+                                    {contact?.heading || 'Partner with Precision'}
+                                </h1>
                                 <p className="font-body-lg text-on-surface-variant mt-4 leading-relaxed">
-                                    Our engineering facility is equipped to handle complex aerospace and industrial requirements. Reach out to our technical leads for direct consultation.
+                                    {contact?.intro ||
+                                        'Our engineering facility is equipped to handle complex aerospace and industrial requirements. Reach out to our technical leads for direct consultation.'}
                                 </p>
                             </div>
 
@@ -86,8 +59,12 @@ export default function ContactPage() {
                                             <span className="material-symbols-outlined text-primary">chat</span>
                                         </div>
                                         <div>
-                                            <p className="font-label-caps text-label-caps text-on-surface-variant">WHATSAPP BUSINESS</p>
-                                            <p className="font-headline-md text-on-surface text-lg">+91 98200 00000</p>
+                                            <p className="font-label-caps text-label-caps text-on-surface-variant">
+                                                {contact?.whatsappLabel || 'WHATSAPP BUSINESS'}
+                                            </p>
+                                            <p className="font-headline-md text-on-surface text-lg">
+                                                {contact?.whatsappNumber || '+91 98200 00000'}
+                                            </p>
                                         </div>
                                     </div>
                                     <span className="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">
@@ -112,8 +89,12 @@ export default function ContactPage() {
                                             <span className="material-symbols-outlined text-primary">mail</span>
                                         </div>
                                         <div>
-                                            <p className="font-label-caps text-label-caps text-on-surface-variant">ENGINEERING INQUIRIES</p>
-                                            <p className="font-headline-md text-on-surface text-lg">sampada_engg@rediffmail.com</p>
+                                            <p className="font-label-caps text-label-caps text-on-surface-variant">
+                                                {contact?.emailLabel || 'ENGINEERING INQUIRIES'}
+                                            </p>
+                                            <p className="font-headline-md text-on-surface text-lg">
+                                                {contact?.email || 'sampada_engg@rediffmail.com'}
+                                            </p>
                                         </div>
                                     </div>
                                     <span className="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">
@@ -121,27 +102,6 @@ export default function ContactPage() {
                                     </span>
                                 </div>
                             </div>
-
-                            {/* Hours */}
-                            {/* <div
-                                className="p-6 rounded-lg overflow-hidden relative border-l-4 border-primary"
-                                style={{
-                                    background: 'rgba(36, 36, 36, 0.7)',
-                                    backdropFilter: 'blur(12px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                    borderLeft: '4px solid rgba(255, 107, 0, 0.5)',
-                                }}
-                            >
-                                <h3 className="font-label-caps text-label-caps text-primary mb-2">OPERATIONAL HOURS</h3>
-                                <div className="flex justify-between text-body-md py-1">
-                                    <span className="text-on-surface-variant">Mon — Fri</span>
-                                    <span className="text-on-surface">08:00 - 20:00 IST</span>
-                                </div>
-                                <div className="flex justify-between text-body-md py-1">
-                                    <span className="text-on-surface-variant">Saturday</span>
-                                    <span className="text-on-surface">09:00 - 16:00 IST</span>
-                                </div>
-                            </div> */}
                         </div>
 
                         {/* Right Column - Form */}
@@ -228,20 +188,6 @@ export default function ContactPage() {
                                         />
                                     </div>
 
-                                    {/* <div className="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface/40">
-                                        <span className="material-symbols-outlined text-primary">upload_file</span>
-                                        <div>
-                                            <p className="font-body-md text-on-surface">Upload Blueprints / CAD Files</p>
-                                            <p className="text-xs text-on-surface-variant uppercase tracking-widest">PDF, DXF, STEP (MAX 25MB)</p>
-                                        </div>
-                                        <button
-                                            className="ml-auto bg-surface-container px-4 py-2 text-label-caps font-label-caps hover:bg-primary/10 transition-colors"
-                                            type="button"
-                                        >
-                                            CHOOSE FILE
-                                        </button>
-                                    </div> */}
-
                                     <button
                                         className="w-full bg-primary-container text-on-primary-container font-headline-md py-4 rounded-lg hover:brightness-110 active:scale-[0.99] transition-all shadow-xl shadow-primary/20"
                                         type="submit"
@@ -268,7 +214,7 @@ export default function ContactPage() {
                                 <img
                                     className="w-full h-full object-cover opacity-40 group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700"
                                     style={{ filter: 'grayscale(1)' }}
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZTdwoLRD3houD0oD81lEHogke9_7rOgx_1M_tCSu6w8h76eOSx5drdTcpa3QDatv5b-RkK6HYeP3T--1HHsEosaVjTEqQIAUMN9ZGTg5nFHdrXvg_2VIDp2M8BKuxzSEdx-N-BbEGkEoiavEzEFrgom_mJvJ6RnpqNRxeBAd7-tZOQh3nA-TzonP34AS67oAhkBvXYLXlsF6R_g666bHli12ZFHR5wqkqjiSeOzHzimoNxufd9zbkAsX_0lvMJ61PCeL_3ru4wOg"
+                                    src={mapImageUrl}
                                 />
 
                                 {/* Floating Location Card */}
@@ -281,9 +227,10 @@ export default function ContactPage() {
                                     }}
                                 >
                                     <span className="material-symbols-outlined text-primary text-4xl mb-4">location_on</span>
-                                    <h3 className="font-headline-md text-on-surface mb-2">Virar East Facility</h3>
+                                    <h3 className="font-headline-md text-on-surface mb-2">{contact?.facilityName || 'Virar East Facility'}</h3>
                                     <p className="text-on-surface-variant font-body-md leading-relaxed mb-6">
-                                        Plot No. 42, Engineering Cluster Zone, Phase II, Virar East, Palghar District, Maharashtra 401305, India.
+                                        {contact?.address ||
+                                            'Plot No. 42, Engineering Cluster Zone, Phase II, Virar East, Palghar District, Maharashtra 401305, India.'}
                                     </p>
                                     <a className="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps hover:underline" href="#">
                                         GET NAVIGATION DATA <span className="material-symbols-outlined text-sm">open_in_new</span>
