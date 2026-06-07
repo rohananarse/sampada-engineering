@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tool_room_cards",
+  "info": {
+    "singularName": "tool-room-card",
+    "pluralName": "tool-room-cards",
+    "displayName": "Tool Room Card",
+    "description": "In-house tool room showcase cards for the capabilities page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "type": {
+      "type": "string",
+      "enum": ["image", "card"],
+      "default": "image"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "certification": {
+      "type": "string"
+    },
+    "precision": {
+      "type": "string"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

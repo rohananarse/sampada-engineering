@@ -1,4 +1,5 @@
-export default function HomeContact() {
+export default function HomeContact({ siteName }: { siteName?: string }) {
+    const name = siteName || 'Sampada Engineering';
     return (
         <section
             className="py-24 px-5 md:px-16 relative"
@@ -17,7 +18,7 @@ export default function HomeContact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 p-6 md:p-12">
                     {/* Left Column */}
                     <div>
-                        <h3 className="font-headline-lg text-headline-lg mb-6">Contact Engineering</h3>
+                        <h3 className="font-headline-lg text-headline-lg mb-6">Contact {name}</h3>
                         <p className="font-body-md text-body-md text-on-surface-variant mb-6">
                             Submit your technical requirements for a detailed engineering evaluation and quote within 24 hours.
                         </p>

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:backend": "cd backend && npm run develop",
+    "build:backend": "cd backend && npm run build",
+    "dev:all": "bash scripts/startup.sh"
   },
   "dependencies": {
     "next": "^14.0.0",
@@ -22,6 +25,8 @@
     "eslint-config-next": "^14.0.0",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "@typescript-eslint/eslint-plugin": "^6.9.0",
+    "@typescript-eslint/parser": "^6.9.0"
   }
 }
