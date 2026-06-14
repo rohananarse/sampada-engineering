@@ -12,6 +12,9 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "tagline": {
+      "type": "string"
+    },
     "heading": {
       "type": "string"
     },
@@ -42,11 +45,44 @@
       "required": false,
       "allowedTypes": ["images"]
     },
+    "mapLinkText": {
+      "type": "string"
+    },
+    "mapLinkUrl": {
+      "type": "string"
+    },
+    "hqBadge": {
+      "type": "string"
+    },
+    "zoneBadge": {
+      "type": "string"
+    },
     "formHeading": {
       "type": "string"
     },
     "formDescription": {
       "type": "text"
+    },
+    "formEmailSubject": {
+      "type": "string"
+    },
+    "fieldNameLabel": {
+      "type": "string"
+    },
+    "fieldCompanyLabel": {
+      "type": "string"
+    },
+    "fieldMaterialLabel": {
+      "type": "string"
+    },
+    "materialOptions": {
+      "type": "json"
+    },
+    "fieldQuantityLabel": {
+      "type": "string"
+    },
+    "fieldRequirementsLabel": {
+      "type": "string"
     },
     "formCtaText": {
       "type": "string"

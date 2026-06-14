@@ -628,10 +628,17 @@ export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
     email: Schema.Attribute.String;
     emailLabel: Schema.Attribute.String;
     facilityName: Schema.Attribute.String;
+    fieldCompanyLabel: Schema.Attribute.String;
+    fieldMaterialLabel: Schema.Attribute.String;
+    fieldNameLabel: Schema.Attribute.String;
+    fieldQuantityLabel: Schema.Attribute.String;
+    fieldRequirementsLabel: Schema.Attribute.String;
     formCtaText: Schema.Attribute.String;
     formDescription: Schema.Attribute.Text;
+    formEmailSubject: Schema.Attribute.String;
     formHeading: Schema.Attribute.String;
     heading: Schema.Attribute.String;
+    hqBadge: Schema.Attribute.String;
     intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -640,12 +647,17 @@ export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     mapImage: Schema.Attribute.Media<'images'>;
+    mapLinkText: Schema.Attribute.String;
+    mapLinkUrl: Schema.Attribute.String;
+    materialOptions: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
+    tagline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     whatsappLabel: Schema.Attribute.String;
     whatsappNumber: Schema.Attribute.String;
+    zoneBadge: Schema.Attribute.String;
   };
 }
 

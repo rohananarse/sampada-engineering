@@ -173,6 +173,7 @@ export interface CapabilitiesPage extends StrapiEntity {
 // ============================================================================
 
 export interface ContactInfo extends StrapiEntity {
+    tagline?: string;
     heading?: string;
     intro?: string;
     whatsappLabel?: string;
@@ -182,8 +183,19 @@ export interface ContactInfo extends StrapiEntity {
     facilityName?: string;
     address?: string;
     mapImage?: StrapiMedia;
+    mapLinkText?: string;
+    mapLinkUrl?: string;
+    hqBadge?: string;
+    zoneBadge?: string;
     formHeading?: string;
     formDescription?: string;
+    formEmailSubject?: string;
+    fieldNameLabel?: string;
+    fieldCompanyLabel?: string;
+    fieldMaterialLabel?: string;
+    materialOptions?: string[];
+    fieldQuantityLabel?: string;
+    fieldRequirementsLabel?: string;
     formCtaText?: string;
 }
 
