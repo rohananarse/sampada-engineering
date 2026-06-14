@@ -115,9 +115,11 @@ export default async function ContactPage() {
                                 }}
                             >
                                 <div className="mb-6 border-b border-white/5 pb-6">
-                                    <h2 className="font-headline-md text-on-surface">Request a Technical Quote</h2>
+                                    <h2 className="font-headline-md text-on-surface">
+                                        {contact?.formHeading || 'Request a Technical Quote'}
+                                    </h2>
                                     <p className="text-on-surface-variant font-body-md">
-                                        Fill out the project specifications below to receive a feasibility report and cost estimate within 48 hours.
+                                        {contact?.formDescription || 'Fill out the project specifications below to receive a feasibility report and cost estimate within 48 hours.'}
                                     </p>
                                 </div>
 
@@ -128,7 +130,7 @@ export default async function ContactPage() {
                                 >
                                     <input type="hidden" name="_subject" value="New Engineering Quote Request" />
                                     <input type="hidden" name="_template" value="table" />
-                                    <input type="hidden" name="_next" value="https://localhost:3001/contact?success=true" />
+                                    <input type="hidden" name="_next" value="https://sampada-engineering.vercel.app/contact?success=true" />
                                     <input type="hidden" name="_captcha" value="false" />
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -192,7 +194,7 @@ export default async function ContactPage() {
                                         className="w-full bg-primary-container text-on-primary-container font-headline-md py-4 rounded-lg hover:brightness-110 active:scale-[0.99] transition-all shadow-xl shadow-primary/20"
                                         type="submit"
                                     >
-                                        SUBMIT FOR ENGINEERING REVIEW
+                                        {contact?.formCtaText || 'SUBMIT FOR ENGINEERING REVIEW'}
                                     </button>
                                 </form>
                             </div>

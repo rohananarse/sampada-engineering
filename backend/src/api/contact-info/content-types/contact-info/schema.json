@@ -41,6 +41,15 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "formHeading": {
+      "type": "string"
+    },
+    "formDescription": {
+      "type": "text"
+    },
+    "formCtaText": {
+      "type": "string"
     }
   }
 }

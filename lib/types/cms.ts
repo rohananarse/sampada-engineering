@@ -182,6 +182,9 @@ export interface ContactInfo extends StrapiEntity {
     facilityName?: string;
     address?: string;
     mapImage?: StrapiMedia;
+    formHeading?: string;
+    formDescription?: string;
+    formCtaText?: string;
 }
 
 // ============================================================================
