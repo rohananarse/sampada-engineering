@@ -76,7 +76,7 @@
       "type": "string"
     },
     "materialOptions": {
-      "type": "json"
+      "type": "text"
     },
     "fieldQuantityLabel": {
       "type": "string"

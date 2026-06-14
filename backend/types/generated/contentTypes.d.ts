@@ -649,7 +649,7 @@ export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
     mapImage: Schema.Attribute.Media<'images'>;
     mapLinkText: Schema.Attribute.String;
     mapLinkUrl: Schema.Attribute.String;
-    materialOptions: Schema.Attribute.JSON;
+    materialOptions: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     tagline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;

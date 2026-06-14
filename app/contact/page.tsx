@@ -25,8 +25,8 @@ export default async function ContactPage() {
         .catch(() => null);
 
     const mapImageUrl = contact?.mapImage ? getStrapiMediaUrl(contact.mapImage) : FALLBACK_MAP_IMAGE;
-    const materialOptions = contact?.materialOptions && contact.materialOptions.length > 0
-        ? contact.materialOptions
+    const materialOptions = contact?.materialOptions
+        ? contact.materialOptions.split('\n').map((s) => s.trim()).filter(Boolean)
         : DEFAULT_MATERIAL_OPTIONS;
 
     return (
