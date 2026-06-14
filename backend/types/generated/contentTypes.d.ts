@@ -576,6 +576,40 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCapabilitiesPageCapabilitiesPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'capabilities_pages';
+  info: {
+    description: 'Hero banner content for the capabilities page';
+    displayName: 'Capabilities Page';
+    pluralName: 'capabilities-pages';
+    singularName: 'capabilities-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {};
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    heroCtaText: Schema.Attribute.String;
+    heroDescription: Schema.Attribute.Text;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::capabilities-page.capabilities-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
   collectionName: 'contact_infos';
   info: {
@@ -1348,6 +1382,7 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
+      'api::capabilities-page.capabilities-page': ApiCapabilitiesPageCapabilitiesPage;
       'api::category.category': ApiCategoryCategory;
       'api::contact-info.contact-info': ApiContactInfoContactInfo;
       'api::global.global': ApiGlobalGlobal;
