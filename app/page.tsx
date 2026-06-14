@@ -43,7 +43,14 @@ export default async function Home() {
                 image={about?.heroImage ? getStrapiMediaUrl(about.heroImage) : undefined}
             />
             <PortfolioGrid products={products} />
-            <LegacyCounter stats={globalData?.stats} />
+            <LegacyCounter
+                stat1Value={globalData?.stat1Value}
+                stat1Label={globalData?.stat1Label}
+                stat2Value={globalData?.stat2Value}
+                stat2Label={globalData?.stat2Label}
+                stat3Value={globalData?.stat3Value}
+                stat3Label={globalData?.stat3Label}
+            />
             <FeaturesSection products={products} />
             <HomeContact siteName={globalData?.siteName} />
         </>

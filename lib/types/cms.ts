@@ -39,17 +39,17 @@ export interface StrapiEntity {
 // SINGLE TYPES
 // ============================================================================
 
-export interface Stat {
-    value: string;
-    label: string;
-}
-
 export interface Global extends StrapiEntity {
     siteName: string;
     siteDescription: string;
     favicon?: StrapiMedia;
     defaultSeo?: StrapiSeo;
-    stats?: Stat[];
+    stat1Value?: string;
+    stat1Label?: string;
+    stat2Value?: string;
+    stat2Label?: string;
+    stat3Value?: string;
+    stat3Label?: string;
 }
 
 export interface About extends StrapiEntity {

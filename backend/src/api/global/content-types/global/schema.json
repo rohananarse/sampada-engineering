@@ -31,8 +31,23 @@
       "repeatable": false,
       "component": "shared.seo"
     },
-    "stats": {
-      "type": "json"
+    "stat1Value": {
+      "type": "string"
+    },
+    "stat1Label": {
+      "type": "string"
+    },
+    "stat2Value": {
+      "type": "string"
+    },
+    "stat2Label": {
+      "type": "string"
+    },
+    "stat3Value": {
+      "type": "string"
+    },
+    "stat3Label": {
+      "type": "string"
     }
   }
 }

@@ -721,7 +721,12 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
-    stats: Schema.Attribute.JSON;
+    stat1Label: Schema.Attribute.String;
+    stat1Value: Schema.Attribute.String;
+    stat2Label: Schema.Attribute.String;
+    stat2Value: Schema.Attribute.String;
+    stat3Label: Schema.Attribute.String;
+    stat3Value: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
