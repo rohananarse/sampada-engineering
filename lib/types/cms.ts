@@ -39,11 +39,17 @@ export interface StrapiEntity {
 // SINGLE TYPES
 // ============================================================================
 
+export interface Stat {
+    value: string;
+    label: string;
+}
+
 export interface Global extends StrapiEntity {
     siteName: string;
     siteDescription: string;
     favicon?: StrapiMedia;
     defaultSeo?: StrapiSeo;
+    stats?: Stat[];
 }
 
 export interface About extends StrapiEntity {
@@ -149,6 +155,17 @@ export interface ToolRoomCard extends StrapiEntity {
     certification?: string;
     precision?: string;
     sortOrder?: number;
+}
+
+// ============================================================================
+// SINGLE TYPE: CAPABILITIES PAGE
+// ============================================================================
+
+export interface CapabilitiesPage extends StrapiEntity {
+    heroTitle?: string;
+    heroDescription?: string;
+    heroCtaText?: string;
+    heroImage?: StrapiMedia;
 }
 
 // ============================================================================
