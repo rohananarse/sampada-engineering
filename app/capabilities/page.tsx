@@ -1,5 +1,5 @@
-import { fetchCollection, getStrapiMediaUrl } from '@/lib/strapi';
-import type { Machinery, ToolRoomCard } from '@/lib/types/cms';
+import { fetchCollection, fetchFromStrapi, getStrapiMediaUrl } from '@/lib/strapi';
+import type { CapabilitiesPage, Machinery, ToolRoomCard } from '@/lib/types/cms';
 
 export const metadata = {
     title: 'SAMPADA ENGINEERING - Precision Machinery & Capabilities',
@@ -9,6 +9,10 @@ export const metadata = {
 export default async function CapabilitiesPage() {
     const revalidateSeconds = Number(process.env.REVALIDATE_TIME || 3600);
     const fetchOptions = { next: { revalidate: revalidateSeconds } } as RequestInit;
+
+    const capabilitiesPage = await fetchFromStrapi<CapabilitiesPage>('/capabilities-page?populate=heroImage', fetchOptions)
+        .then((res) => (Array.isArray(res.data) ? res.data[0] : res.data))
+        .catch(() => null);
 
     const machineryData = await fetchCollection<Machinery>('machineries', {
         populate: ['image'],
@@ -37,14 +41,13 @@ export default async function CapabilitiesPage() {
             backgroundSize: '32px 32px',
         }}>
             {/* Hero Section */}
-            <section
-                className="relative h-[716px] flex items-center overflow-hidden"
-            >
+            <section className="relative h-[716px] flex items-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <img
                         className="w-full h-full object-cover"
                         style={{ opacity: 0.5 }}
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC2CiKL_FB7bd7Odk0kkplwNLP5ScTMgP8FP--heA_mez2iQ98jOQyLiWW33nJPEUUXBmwqcRufM6hMpinKEAdwTdLEgDn3JUd_oNKyLGtH89wLU6itgGjr8LWv-FcD_aJaWbeEsQtXDoESZbcsl8BQEc6prVXJOAwYPaXyWDR5BYtfAZ-Q7jTZ5b-FmpzrxG9hlE6n8-Ue16MHafuZZW6amfNkvq5rAD4DfXZalw5Vg0pe3FU1UaTw92h_HEzZq6cHohZNzI6C-o"
+                        src={capabilitiesPage?.heroImage ? getStrapiMediaUrl(capabilitiesPage.heroImage) : 'https://lh3.googleusercontent.com/aida-public/AB6AXuAC2CiKL_FB7bd7Odk0kkplwNLP5ScTMgP8FP--heA_mez2iQ98jOQyLiWW33nJPEUUXBmwqcRufM6hMpinKEAdwTdLEgDn3JUd_oNKyLGtH89wLU6itgGjr8LWv-FcD_aJaWbeEsQtXDoESZbcsl8BQEc6prVXJOAwYPaXyWDR5BYtfAZ-Q7jTZ5b-FmpzrxG9hlE6n8-Ue16MHafuZZW6amfNkvq5rAD4DfXZalw5Vg0pe3FU1UaTw92h_HEzZq6cHohZNzI6C-o'}
+                        alt="Capabilities hero"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
                 </div>
@@ -52,13 +55,13 @@ export default async function CapabilitiesPage() {
                     <div className="max-w-2xl">
                         <span className="font-label-caps text-label-caps text-primary border-l-4 border-primary pl-4 mb-4 block">ESTABLISHED 1995</span>
                         <h1 className="font-headline-lg md:font-display-lg text-on-surface mb-6 leading-tight">
-                            PRECISION <br /> MACHINERY <br /> <span className="text-primary">&amp; CAPABILITIES</span>
+                            {capabilitiesPage?.heroTitle || 'PRECISION MACHINERY & CAPABILITIES'}
                         </h1>
                         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-8">
-                            High-stakes heavy engineering where precision is our only currency. Modern infrastructure for aerospace, automotive, and industrial tooling.
+                            {capabilitiesPage?.heroDescription || 'High-stakes heavy engineering where precision is our only currency. Modern infrastructure for aerospace, automotive, and industrial tooling.'}
                         </p>
                         <button className="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps shadow-2xl shadow-primary/20 hover:scale-105 transition-transform">
-                            EXPLORE INVENTORY
+                            {capabilitiesPage?.heroCtaText || 'EXPLORE INVENTORY'}
                         </button>
                     </div>
                 </div>
