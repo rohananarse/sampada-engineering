@@ -544,6 +544,39 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCapabilitiesPageCapabilitiesPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'capabilities_pages';
+  info: {
+    description: 'Hero banner content for the capabilities page';
+    displayName: 'Capabilities Page';
+    pluralName: 'capabilities-pages';
+    singularName: 'capabilities-page';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    heroCtaText: Schema.Attribute.String;
+    heroDescription: Schema.Attribute.Text;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::capabilities-page.capabilities-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
@@ -629,7 +662,17 @@ export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
     email: Schema.Attribute.String;
     emailLabel: Schema.Attribute.String;
     facilityName: Schema.Attribute.String;
+    fieldCompanyLabel: Schema.Attribute.String;
+    fieldMaterialLabel: Schema.Attribute.String;
+    fieldNameLabel: Schema.Attribute.String;
+    fieldQuantityLabel: Schema.Attribute.String;
+    fieldRequirementsLabel: Schema.Attribute.String;
+    formCtaText: Schema.Attribute.String;
+    formDescription: Schema.Attribute.Text;
+    formEmailSubject: Schema.Attribute.String;
+    formHeading: Schema.Attribute.String;
     heading: Schema.Attribute.String;
+    hqBadge: Schema.Attribute.String;
     intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -638,12 +681,17 @@ export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     mapImage: Schema.Attribute.Media<'images'>;
+    mapLinkText: Schema.Attribute.String;
+    mapLinkUrl: Schema.Attribute.String;
+    materialOptions: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
+    tagline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     whatsappLabel: Schema.Attribute.String;
     whatsappNumber: Schema.Attribute.String;
+    zoneBadge: Schema.Attribute.String;
   };
 }
 
