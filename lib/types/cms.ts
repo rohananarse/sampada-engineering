@@ -193,7 +193,7 @@ export interface ContactInfo extends StrapiEntity {
     fieldNameLabel?: string;
     fieldCompanyLabel?: string;
     fieldMaterialLabel?: string;
-    materialOptions?: string[];
+    materialOptions?: string;
     fieldQuantityLabel?: string;
     fieldRequirementsLabel?: string;
     formCtaText?: string;
