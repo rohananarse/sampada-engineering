@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { fetchCollection, getStrapiMediaUrl } from '@/lib/strapi';
 import type { Product } from '@/lib/types/cms';
 
