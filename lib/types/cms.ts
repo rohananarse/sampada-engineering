@@ -50,6 +50,22 @@ export interface Global extends StrapiEntity {
     stat2Label?: string;
     stat3Value?: string;
     stat3Label?: string;
+    portfolioLabel?: string;
+    portfolioTitle?: string;
+    portfolioDescription?: string;
+    featuresLabel?: string;
+    featuresTitle?: string;
+    featuresDescription?: string;
+    contactDescription?: string;
+    aboutCard1Icon?: string;
+    aboutCard1Title?: string;
+    aboutCard1Description?: string;
+    aboutCard2Icon?: string;
+    aboutCard2Title?: string;
+    aboutCard2Description?: string;
+    aboutCard3Icon?: string;
+    aboutCard3Title?: string;
+    aboutCard3Description?: string;
 }
 
 export interface About extends StrapiEntity {
@@ -64,6 +80,7 @@ export interface About extends StrapiEntity {
 // ============================================================================
 
 export type ProductCategory = "Precision Parts" | "Custom Solutions" | "Industrial Equipment";
+export type ProductType = "Tool" | "Product";
 
 export interface ProductSpec {
     label: string;
@@ -77,6 +94,7 @@ export interface Product extends StrapiEntity {
     shortDescription?: string;
     image?: StrapiMedia;
     category?: ProductCategory;
+    type: ProductType;
     series?: string;
     icon?: string;
     specs?: ProductSpec[];
