@@ -39,6 +39,12 @@
       "type": "string",
       "enum": ["Precision Parts", "Custom Solutions", "Industrial Equipment"]
     },
+    "type": {
+      "type": "enumeration",
+      "enum": ["Tool", "Product"],
+      "default": "Product",
+      "required": true
+    },
     "series": {
       "type": "string"
     },

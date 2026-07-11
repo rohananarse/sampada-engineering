@@ -48,6 +48,54 @@
     },
     "stat3Label": {
       "type": "string"
+    },
+    "portfolioLabel": {
+      "type": "string"
+    },
+    "portfolioTitle": {
+      "type": "string"
+    },
+    "portfolioDescription": {
+      "type": "text"
+    },
+    "featuresLabel": {
+      "type": "string"
+    },
+    "featuresTitle": {
+      "type": "string"
+    },
+    "featuresDescription": {
+      "type": "text"
+    },
+    "contactDescription": {
+      "type": "text"
+    },
+    "aboutCard1Icon": {
+      "type": "string"
+    },
+    "aboutCard1Title": {
+      "type": "string"
+    },
+    "aboutCard1Description": {
+      "type": "text"
+    },
+    "aboutCard2Icon": {
+      "type": "string"
+    },
+    "aboutCard2Title": {
+      "type": "string"
+    },
+    "aboutCard2Description": {
+      "type": "text"
+    },
+    "aboutCard3Icon": {
+      "type": "string"
+    },
+    "aboutCard3Title": {
+      "type": "string"
+    },
+    "aboutCard3Description": {
+      "type": "text"
     }
   }
 }
