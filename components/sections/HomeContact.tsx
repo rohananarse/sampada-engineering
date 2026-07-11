@@ -1,4 +1,4 @@
-export default function HomeContact({ siteName }: { siteName?: string }) {
+export default function HomeContact({ siteName, description }: { siteName?: string; description?: string }) {
     const name = siteName || 'Sampada Engineering';
     return (
         <section
@@ -20,7 +20,7 @@ export default function HomeContact({ siteName }: { siteName?: string }) {
                     <div>
                         <h3 className="font-headline-lg text-headline-lg mb-6">Contact {name}</h3>
                         <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-                            Submit your technical requirements for a detailed engineering evaluation and quote within 24 hours.
+                            {description || 'Submit your technical requirements for a detailed engineering evaluation and quote within 24 hours.'}
                         </p>
                         <div className="flex flex-col gap-4">
                             <div className="flex items-center gap-4">
