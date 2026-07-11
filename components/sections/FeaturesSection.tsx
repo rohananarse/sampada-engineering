@@ -3,7 +3,17 @@ import Badge from '@/components/ui/Badge';
 import SectionHeader from '@/components/ui/SectionHeader';
 import type { Product } from '@/lib/types/cms';
 
-export default function FeaturesSection({ products = [] }: { products?: Product[] }) {
+export default function FeaturesSection({
+    products = [],
+    label,
+    title,
+    description,
+}: {
+    products?: Product[];
+    label?: string;
+    title?: string;
+    description?: string;
+}) {
     const features = products.slice(0, 3).map((p) => ({
         title: p.name || 'Feature',
         description: p.shortDescription || p.description || '',
@@ -14,9 +24,9 @@ export default function FeaturesSection({ products = [] }: { products?: Product[
         <section className="bg-surface-dim py-20 sm:py-32">
             <div className="container">
                 <SectionHeader
-                    eyebrow="Our Product Range"
-                    title="Built for Excellence"
-                    description="Comprehensive machinery solutions designed for precision, reliability, and maximum production efficiency"
+                    eyebrow={label || 'Our Product Range'}
+                    title={title || 'Built for Excellence'}
+                    description={description || 'Comprehensive machinery solutions designed for precision, reliability, and maximum production efficiency'}
                 />
 
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

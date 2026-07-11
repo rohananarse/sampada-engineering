@@ -62,7 +62,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/"
+                                    href="/about"
                                     className="text-on-surface-variant hover:text-primary-container transition-colors"
                                 >
                                     About Us

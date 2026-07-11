@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { fetchCollection, getStrapiMediaUrl } from '@/lib/strapi';
 import type { Product } from '@/lib/types/cms';
 
@@ -13,7 +12,7 @@ export default async function ProductsPage() {
 
     const products = await fetchCollection<Product>('products', {
         populate: ['image'],
-        filters: { published: true },
+        filters: { published: true, type: 'Product' },
         sort: 'name:asc',
         // @ts-ignore - fetchOptions forwarded for ISR
         fetchOptions,
@@ -43,7 +42,7 @@ export default async function ProductsPage() {
                 </section>
 
                 {/* Product Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {products.map((product) => (
                         <article
                             key={product.id}
@@ -71,7 +70,7 @@ export default async function ProductsPage() {
                                 <p className="text-on-surface-variant font-body-md mb-6 line-clamp-2">
                                     {product.shortDescription || product.description}
                                 </p>
-                                {product.specs && product.specs.length > 0 && (
+                                {/* {product.specs && product.specs.length > 0 && (
                                     <div className="space-y-3">
                                         {product.specs.map((spec) => (
                                             <div key={spec.label} className="flex justify-between border-b border-white/5 pb-2">
@@ -80,14 +79,14 @@ export default async function ProductsPage() {
                                             </div>
                                         ))}
                                     </div>
-                                )}
-                                <Link
+                                )} */}
+                                {/* <Link
                                     href={`/products/${product.documentId}`}
                                     className="mt-8 w-full py-3 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 flex items-center justify-center gap-2 rounded"
                                 >
                                     <span className="material-symbols-outlined text-[18px]">{product.icon || 'description'}</span>
                                     VIEW DATA SHEET
-                                </Link>
+                                </Link> */}
                             </div>
                         </article>
                     ))}

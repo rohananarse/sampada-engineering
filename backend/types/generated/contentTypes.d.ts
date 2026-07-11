@@ -609,40 +609,6 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiCapabilitiesPageCapabilitiesPage
-  extends Struct.SingleTypeSchema {
-  collectionName: 'capabilities_pages';
-  info: {
-    description: 'Hero banner content for the capabilities page';
-    displayName: 'Capabilities Page';
-    pluralName: 'capabilities-pages';
-    singularName: 'capabilities-page';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  pluginOptions: {};
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    heroCtaText: Schema.Attribute.String;
-    heroDescription: Schema.Attribute.Text;
-    heroImage: Schema.Attribute.Media<'images'>;
-    heroTitle: Schema.Attribute.String;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::capabilities-page.capabilities-page'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiContactInfoContactInfo extends Struct.SingleTypeSchema {
   collectionName: 'contact_infos';
   info: {
@@ -707,21 +673,42 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    aboutCard1Description: Schema.Attribute.Text;
+    aboutCard1Icon: Schema.Attribute.String;
+    aboutCard1Title: Schema.Attribute.String;
+    aboutCard2Description: Schema.Attribute.Text;
+    aboutCard2Icon: Schema.Attribute.String;
+    aboutCard2Title: Schema.Attribute.String;
+    aboutCard3Description: Schema.Attribute.Text;
+    aboutCard3Icon: Schema.Attribute.String;
+    aboutCard3Title: Schema.Attribute.String;
+    contactDescription: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
+    featuresDescription: Schema.Attribute.Text;
+    featuresLabel: Schema.Attribute.String;
+    featuresTitle: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::global.global'
     > &
       Schema.Attribute.Private;
+    portfolioDescription: Schema.Attribute.Text;
+    portfolioLabel: Schema.Attribute.String;
+    portfolioTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
-    stats: Schema.Attribute.JSON;
+    stat1Label: Schema.Attribute.String;
+    stat1Value: Schema.Attribute.String;
+    stat2Label: Schema.Attribute.String;
+    stat2Value: Schema.Attribute.String;
+    stat3Label: Schema.Attribute.String;
+    stat3Value: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -843,6 +830,9 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
     specifications: Schema.Attribute.Text;
     specs: Schema.Attribute.JSON;
+    type: Schema.Attribute.Enumeration<['Tool', 'Product']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Product'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
