@@ -18,12 +18,12 @@ export default function HeroSection({
 
     return (
         <section
-            className="min-h-[870px] flex flex-col md:flex-row overflow-hidden pt-16"
+            className="min-h-[870px] flex flex-col md:flex-row overflow-hidden relative"
             style={backgroundColor ? { background: backgroundColor } : undefined}
         >
-            {/* Content Left */}
+            {/* Content */}
             <div
-                className="w-full md:w-1/2 flex flex-col justify-center px-5 md:px-16 py-12 relative border-r border-white/5"
+                className="w-full md:w-1/2 flex flex-col justify-center px-5 md:px-16 py-12 relative z-10 border-r border-white/5"
                 style={{
                     backgroundImage:
                         'linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
@@ -46,15 +46,15 @@ export default function HeroSection({
                         {heroDescription}
                     </p>
                     <div className="flex flex-wrap gap-2">
-                        <Link href="/products" className="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary-container/20">
-                            VIEW PRODUCTS
+                        <Link href="/about" className="bg-primary-container text-on-primary-container px-8 py-4 font-label-caps text-label-caps font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary-container/20">
+                            KNOW MORE
                         </Link>
                     </div>
                 </div>
             </div>
 
-            {/* Image Right */}
-            <div className="w-full md:w-1/2 relative min-h-[400px] md:min-h-0">
+            {/* Image: faded full-bleed background on mobile, right column on desktop */}
+            <div className="absolute inset-0 md:relative md:w-1/2 opacity-15 md:opacity-100">
                 <img
                     alt="Engineering Excellence"
                     className="absolute inset-0 w-full h-full object-cover"
@@ -63,7 +63,7 @@ export default function HeroSection({
                     }}
                     src={image || "https://lh3.googleusercontent.com/aida-public/AB6AXuDCCAsRHehUgMRnN2gtqUbLN2VZ69BwKdQKAzUgCfD4o018jkhC1Fs-Uf_CVSBshdCpjo9GJBRQRkvVMf3Gie8SCiRj6Z0H31pOpHo2ciu5ixtPgB-lgyVRp8GaFNlG_kUwHvTintwhw8LIKvDE3PC74a8dgbROx0L626-zR_Br2zBomoon0TdCGWcNCZInsz9HErLe53slyhKYxDH-SppYaytojZGHkI6yYLz3w4ieRrH45-gLJzVKTG-lvw_ob5yZIuaH6BJuLcw"}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent hidden md:block" />
             </div>
         </section>
     );
